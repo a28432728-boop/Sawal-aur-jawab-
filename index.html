@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>राय - के लिविंग मे रेहना ?</title>
+  <style>
+    :root{--bg:#f7f7fb;--card:#ffffff;--accent:#2b6cb0;--muted:#6b7280}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Noto Sans',sans-serif;background:var(--bg);margin:0;padding:24px;display:flex;align-items:flex-start;justify-content:center;min-height:100vh;flex-direction:column;}
+    .wrap{width:100%;max-width:760px}
+    .card{background:var(--card);border-radius:12px;padding:24px;box-shadow:0 6px 20px rgba(15,23,42,0.06)}
+
+    h1.question{font-size:34px;margin:6px 0 18px;text-align:center}
+    .share-banner{font-size:22px;text-align:center;margin-bottom:18px}
+
+    .options{display:flex;gap:14px;flex-direction:column}
+    .option{border:2px solid #e6e9ef;border-radius:10px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .option.disabled{opacity:0.6}
+    .option-label{font-size:18px;font-weight:600}
+    .count{font-size:18px;background:#f1f5f9;padding:8px 12px;border-radius:8px;min-width:110px;text-align:center}
+    .btn{display:inline-block;padding:10px 14px;border-radius:8px;border:none;background:var(--accent);color:white;font-weight:600;cursor:pointer}
+    .meta{margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+
+    .share-box{margin-top:20px;border-radius:10px;padding:14px;border:1px dashed #d1d5db;background:#fcfcff}
+    .share-row{display:flex;gap:10px;align-items:center}
+    input[type="text"]{padding:10px;border-radius:8px;border:1px solid #d1d5db;font-size:15px;flex:1}
+    .link-output{word-break:break-all;background:#fff;padding:8px;border:1px solid #e6e9ef;border-radius:6px}
+
+    @media(min-width:700px){.options{flex-direction:row}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Top Banner Ad (Updated) -->
+    <div style="text-align:center; margin-bottom:16px;">
+      <script type="text/javascript">
+        atOptions = {
+          'key' : '46cdcc596741edc4bde7e91b311a4756',
+          'format' : 'iframe',
+          'height' : 60,
+          'width' : 468,
+          'params' : {}
+        };
+      </script>
+      <script type="text/javascript" src="//www.highperformanceformat.com/46cdcc596741edc4bde7e91b311a4756/invoke.js"></script>
+    </div>
+
+    <div class="card">
+      <h1 class="question">के लिविंग मे रेहना ?</h1>
+      <div id="sharedBy" class="share-banner" style="display:none">Shared by: <strong id="sharedName"></strong></div>
+
+      <div class="options" id="options">
+        <div class="option" data-choice="1" id="opt1">
+          <div>
+            <div class="option-label" style="font-size:20px">Option 1 — सही है</div>
+          </div>
+          <div>
+            <div class="count" id="count1">10478</div>
+            <div style="margin-top:8px">
+              <button class="btn" onclick="vote(1)" id="btn1">Vote</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="option" data-choice="2" id="opt2">
+          <div>
+            <div class="option-label" style="font-size:20px">Option 2 — सही नहीं है</div>
+          </div>
+          <div>
+            <div class="count" id="count2">1034</div>
+            <div style="margin-top:8px">
+              <button class="btn" onclick="vote(2)" id="btn2">Vote</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="meta">
+        <div style="flex:1">
+          <div class="share-box">
+            <div style="font-weight:700;margin-bottom:8px">Share this with more people — इसे ज्यादा से ज्यादा लोगों के पास शेयर करो !</div>
+
+            <div class="share-row">
+              <input id="yourName" type="text" placeholder="आपका नाम लिखें (जो भेज रहा है)" />
+              <button class="btn" id="generateBtn">Generate Link</button>
+            </div>
+
+            <div style="margin-top:10px" id="linkArea" style="display:none">
+              <div class="link-output" id="generatedLink"></div>
+              <div style="margin-top:8px;display:flex;gap:8px">
+                <button class="btn" id="copyBtn">Copy Link</button>
+                <button class="btn" id="waBtn">Share on WhatsApp</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div id="recipientArea" style="margin-top:16px;display:none">
+        <div style="font-weight:700;margin-bottom:8px">आपका नाम लिखें और आगे शेयर करें</div>
+        <div style="display:flex;gap:8px">
+          <input id="recipientName" type="text" placeholder="अपना नाम लिखें (जो आगे शेयर करेगा)" />
+          <button class="btn" id="recWa">WhatsApp से शेयर करें</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Ad Script -->
+    <div style="text-align:center; margin-top:16px;">
+      <script async="async" data-cfasync="false" src="//pl27625654.revenuecpmgate.com/20d7a1814f037ddf01e55efb9ba661b5/invoke.js"></script>
+      <div id="container-20d7a1814f037ddf01e55efb9ba661b5"></div>
+    </div>
+
+  </div>
+
+<script>
+const defaultCounts = {1:10478, 2:1034};
+function loadCounts(){
+  const raw = localStorage.getItem('poll_counts');
+  if(raw){
+    try{const obj = JSON.parse(raw); if(obj && typeof obj[1]==='number' && typeof obj[2]==='number') return obj;}catch(e){}
+  }
+  localStorage.setItem('poll_counts', JSON.stringify(defaultCounts));
+  return defaultCounts;
+}
+function saveCounts(c){ localStorage.setItem('poll_counts', JSON.stringify(c)); }
+let counts = loadCounts();
+function renderCounts(){
+  document.getElementById('count1').textContent = counts[1];
+  document.getElementById('count2').textContent = counts[2];
+}
+renderCounts();
+function hasVoted(){ return !!localStorage.getItem('poll_voted'); }
+function vote(choice){
+  if(hasVoted()){ alert('आप पहले ही वोट कर चुके हैं — केवल एक बार वोट कर सकते हैं।'); return; }
+  if(!(choice===1||choice===2)) return;
+  counts[choice]=(counts[choice]||0)+1; saveCounts(counts);
+  localStorage.setItem('poll_voted', String(choice)); renderCounts(); disableButtons();
+}
+function disableButtons(){
+  document.getElementById('btn1').disabled=true;
+  document.getElementById('btn2').disabled=true;
+  document.getElementById('opt1').classList.add('disabled');
+  document.getElementById('opt2').classList.add('disabled');
+}
+if(hasVoted()) disableButtons();
+const generateBtn=document.getElementById('generateBtn');
+const yourNameInput=document.getElementById('yourName');
+const linkArea=document.getElementById('linkArea');
+const generatedLink=document.getElementById('generatedLink');
+const copyBtn=document.getElementById('copyBtn');
+const waBtn=document.getElementById('waBtn');
+generateBtn.addEventListener('click',()=>{
+  const name=yourNameInput.value.trim();
+  if(!name){alert('कृपया अपना नाम दर्ज करें।'); yourNameInput.focus(); return;}
+  const url=new URL(window.location.href.split('#')[0]);
+  url.searchParams.set('from',name);
+  generatedLink.textContent=url.toString(); linkArea.style.display='block';
+});
+copyBtn.addEventListener('click',()=>{const txt=generatedLink.textContent; if(!txt) return; navigator.clipboard.writeText(txt).then(()=>alert('लिंक कॉपी कर दिया गया।'));});
+waBtn.addEventListener('click',()=>{
+  const link=generatedLink.textContent; if(!link){alert('पहले लिंक जेनरेट करें।'); return;}
+  const msg=`${yourNameInput.value} ने यह लिंक शेयर किया: ${link}`;
+  const waUrl=`https://wa.me/?text=${encodeURIComponent(msg)}`; window.open(waUrl,'_blank');
+});
+function getQueryParam(name){ const params=new URLSearchParams(window.location.search); return params.get(name); }
+const from=getQueryParam('from');
+if(from){
+  document.getElementById('sharedBy').style.display='block';
+  document.getElementById('sharedName').textContent=from;
+  document.getElementById('recipientArea').style.display='block';
+}
+const recName=document.getElementById('recipientName');
+const recWa=document.getElementById('recWa');
+recWa.addEventListener('click',()=>{
+  const name=recName.value.trim();
+  if(!name){alert('कृपया अपना नाम लिखें।'); recName.focus(); return;}
+  const url=new URL(window.location.href.split('#')[0]);
+  url.searchParams.set('from',name);
+  const msg=`${name} ने यह लिंक शेयर किया: ${url.toString()}`;
+  const waUrl=`https://wa.me/?text=${encodeURIComponent(msg)}`; window.open(waUrl,'_blank');
+});
+</script>
+</body>
+</html>
